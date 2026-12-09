@@ -4,30 +4,52 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Cliente {
-    private String rut;
-    private String nombreCompleto;
-    private String telefono;
-    private List<Consola> consolas;
+    protected String rut;
+    protected String nombreCompleto;
+    protected String telefono;
+    protected List<Consola> consolas;
+
+    public Cliente() {
+        this.consolas = new ArrayList<>();
+    }
 
     public Cliente(String rut, String nombreCompleto, String telefono) {
-        if (rut == null || rut.isEmpty()) {
-            throw new IllegalArgumentException("El RUT del cliente es obligatorio.");
-        }
-        if (nombreCompleto == null || nombreCompleto.isEmpty()) {
-            throw new IllegalArgumentException("El nombre completo del cliente es obligatorio.");
-        }
-        if (telefono == null || !telefono.matches("\\d{9}")) {
-            throw new IllegalArgumentException("El teléfono debe tener exactamente 9 dígitos numéricos.");
-        }
-        this.rut = rut.trim().toUpperCase();
-        this.nombreCompleto = nombreCompleto.trim();
+        this.rut = rut;
+        this.nombreCompleto = nombreCompleto;
         this.telefono = telefono;
         this.consolas = new ArrayList<>();
     }
 
-    // Regla R4: 10% de descuento si tiene 3 o más consolas
-    public boolean aplicaDescuentoCantidad() {
-        return consolas.size() >= 3;
+    public String getRut() {
+        return rut;
+    }
+
+    public void setRut(String rut) {
+        this.rut = rut;
+    }
+
+    public String getNombreCompleto() {
+        return nombreCompleto;
+    }
+
+    public void setNombreCompleto(String nombreCompleto) {
+        this.nombreCompleto = nombreCompleto;
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
+    public List<Consola> getConsolas() {
+        return consolas;
+    }
+
+    public void setConsolas(List<Consola> consolas) {
+        this.consolas = (consolas != null) ? consolas : new ArrayList<>();
     }
 
     public void agregarConsola(Consola consola) {
@@ -40,38 +62,18 @@ public class Cliente {
         consolas.remove(consola);
     }
 
-    public String getRut() {
-        return rut;
-    }
-
-    public String getNombreCompleto() {
-        return nombreCompleto;
-    }
-
-    public void setNombreCompleto(String nombreCompleto) {
-        if (nombreCompleto == null || nombreCompleto.isEmpty()) {
-            throw new IllegalArgumentException("El nombre completo es obligatorio.");
-        }
-        this.nombreCompleto = nombreCompleto.trim();
-    }
-
-    public String getTelefono() {
-        return telefono;
-    }
-
-    public void setTelefono(String telefono) {
-        if (telefono == null || !telefono.matches("\\d{9}")) {
-            throw new IllegalArgumentException("El teléfono debe tener 9 dígitos.");
-        }
-        this.telefono = telefono;
-    }
-
-    public List<Consola> getConsolas() {
-        return consolas;
+    // Regla R4: 10% de descuento si el cliente posee 3 o más consolas
+    public boolean aplicaDescuentoCantidad() {
+        return consolas != null && consolas.size() >= 3;
     }
 
     @Override
     public String toString() {
-        return nombreCompleto + " (" + rut + ")";
+        return "Cliente{" +
+                "rut='" + rut + '\'' +
+                ", nombreCompleto='" + nombreCompleto + '\'' +
+                ", telefono='" + telefono + '\'' +
+                ", cantidadConsolas=" + (consolas != null ? consolas.size() : 0) +
+                '}';
     }
 }
