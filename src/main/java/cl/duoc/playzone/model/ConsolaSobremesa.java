@@ -38,10 +38,10 @@ public class ConsolaSobremesa extends Consola {
     protected double calcularSubtotal() {
         double total = precioBase;
         if (controlesIncluidos > 1) {
-            total += (controlesIncluidos - 1) * 15000;
+            total += (controlesIncluidos - 1) * 1000;
         }
         if (almacenamientoGb >= 1000) {
-            total += 20000;
+            total += 2000;
         }
         return total;
     }

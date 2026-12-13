@@ -38,10 +38,10 @@ public class ConsolaPortatil extends Consola {
     protected double calcularSubtotal() {
         double total = precioBase;
         if (tipoPantalla == TipoPantalla.OLED) {
-            total += 25000;
+            total += 2500;
         }
         if (tamanoPantalla > 6.0) {
-            total += 10000;
+            total += 1000;
         }
         return total;
     }

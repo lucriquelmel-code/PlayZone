@@ -2,7 +2,7 @@ package cl.duoc.playzone.model;
 
 import java.time.LocalDate;
 
-public abstract class Consola implements GarantiaAplicable {
+public abstract class Consola implements GarantiaAplicable, VerificableCalidad {
     protected String codigo;
     protected Marca marca;
     protected String modelo;
@@ -11,6 +11,7 @@ public abstract class Consola implements GarantiaAplicable {
     protected LocalDate fechaIngreso;
     protected EstadoConsola estado;
     protected Cliente cliente;
+    protected boolean certificadoRevision;
 
     public Consola() {
         this.estado = EstadoConsola.DISPONIBLE;
@@ -25,7 +26,7 @@ public abstract class Consola implements GarantiaAplicable {
         this.anioLanzamiento = anioLanzamiento;
         this.precioBase = precioBase;
         this.fechaIngreso = (fechaIngreso != null) ? fechaIngreso : LocalDate.now();
-        this.estado = (estado != null) ? estado : EstadoConsola.DISPONIBLE;
+        this.estado = EstadoConsola.DISPONIBLE;
         this.cliente = cliente;
         if (this.cliente != null) {
             this.cliente.agregarConsola(this);
@@ -88,6 +89,19 @@ public abstract class Consola implements GarantiaAplicable {
         this.estado = estado;
     }
 
+    public boolean isCertificadoRevision() {
+        return certificadoRevision;
+    }
+
+    public void setCertificadoRevision(boolean certificadoRevision) {
+        this.certificadoRevision = certificadoRevision;
+    }
+
+    @Override
+    public boolean verificarCalidad() {
+        return certificadoRevision;
+    }
+
     public Cliente getCliente() {
         return cliente;
     }
@@ -120,6 +134,7 @@ public abstract class Consola implements GarantiaAplicable {
                 ", precioBase=" + precioBase +
                 ", fechaIngreso=" + fechaIngreso +
                 ", estado=" + estado +
+                ", rutCliente=" + (cliente != null ? cliente.getRut() : null) +
                 '}';
     }
 

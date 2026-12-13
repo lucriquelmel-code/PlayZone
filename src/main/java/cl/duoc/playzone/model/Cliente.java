@@ -53,16 +53,25 @@ public class Cliente {
     }
 
     public void agregarConsola(Consola consola) {
-        if (consola != null && !consolas.contains(consola)) {
-            consolas.add(consola);
+        if (this.consolas == null) {
+            this.consolas = new ArrayList<>();
+        }
+        if (consola != null && !this.consolas.contains(consola)) {
+            this.consolas.add(consola);
+            if (consola.getCliente() != this) {
+                consola.setCliente(this);
+            }
         }
     }
 
     public void removerConsola(Consola consola) {
-        consolas.remove(consola);
+        if (this.consolas != null && consola != null && this.consolas.remove(consola)) {
+            if (consola.getCliente() == this) {
+                consola.setCliente(null);
+            }
+        }
     }
 
-    // Regla R4: 10% de descuento si el cliente posee 3 o más consolas
     public boolean aplicaDescuentoCantidad() {
         return consolas != null && consolas.size() >= 3;
     }
